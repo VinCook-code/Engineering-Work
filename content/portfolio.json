@@ -31,7 +31,40 @@
       "tags": [
         "Mechanical design",
         "Stress analysis"
-      ]
+      ],
+      "gallery": {
+        "description": "I worked on the arm and leg structural supports. The full robot assembly shows how these parts fit into the team's design.",
+        "images": [
+          {
+            "src": "assets/sjsu-robotics/full-robot-assembly.png",
+            "title": "Full robot — team assembly",
+            "alt": "Full team robot CAD assembly with four wheels, suspension, a central enclosure, and camera mast.",
+            "width": 1746,
+            "height": 954
+          },
+          {
+            "src": "assets/sjsu-robotics/robot-arm-assembly.png",
+            "title": "Robot arm — assembly view",
+            "alt": "Robot arm CAD assembly showing perforated structural beams, joints, braces, and actuators.",
+            "width": 1743,
+            "height": 950
+          },
+          {
+            "src": "assets/sjsu-robotics/structural-supports.png",
+            "title": "Structural supports — CAD detail",
+            "alt": "Long robot structural support members with bolted connection plates in a CAD view.",
+            "width": 1299,
+            "height": 917
+          },
+          {
+            "src": "assets/sjsu-robotics/support-linkage.png",
+            "title": "Support linkage — CAD detail",
+            "alt": "CAD detail of a support linkage with a vertical bracket, pivoting links, and a guided base.",
+            "width": 1670,
+            "height": 892
+          }
+        ]
+      }
     },
     {
       "name": "SAE Spartan Racing",

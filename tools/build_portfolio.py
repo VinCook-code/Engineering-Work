@@ -22,11 +22,20 @@ def bullets(values, visible=2):
 def tags(values):
     return '<div class="tags">'+''.join('<span>'+e(text)+'</span>' for text in values)+'</div>'
 
+def gallery(project, index):
+    if 'gallery' not in project:
+        return ''
+    content = project['gallery']
+    figures = []
+    for picture in content['images']:
+        figures.append(f'''<figure class="project-image"><a class="project-image-link" href="{e(picture['src'])}" target="_blank" rel="noopener noreferrer" aria-label="View {e(picture['title'])} at full size (opens in a new tab)"><img src="{e(picture['src'])}" alt="{e(picture['alt'])}" width="{picture['width']}" height="{picture['height']}" loading="lazy" decoding="async"></a><figcaption><span>{e(picture['title'])}</span><a href="{e(picture['src'])}" target="_blank" rel="noopener noreferrer" aria-label="Open {e(picture['title'])} at full size (opens in a new tab)">Full size {ARROW}</a></figcaption></figure>''')
+    return f'''<section class="project-gallery" aria-labelledby="project-gallery-{index}"><h4 id="project-gallery-{index}">Robot CAD gallery</h4><p class="gallery-description">{e(content['description'])}</p><div class="project-gallery-grid">{''.join(figures)}</div></section>'''
+
 projects=[]
 for index,p in enumerate(data['projects'],1):
     projects.append(f'''<article class="project-row reveal" data-project-card data-category="{e(p['category'])}">
       <div class="project-meta"><span class="index">{index:02}</span><p>{dates(p['dates'])}</p><p>{e(p['location'])}</p></div>
-      <div class="project-copy"><div class="project-heading"><h3>{e(p['name'])}</h3>{'<span class="current-label"><i></i>Current project</span>' if index==1 else ''}</div><p class="role">{e(p['role'])}</p>{bullets(p['bullets'])}{tags(p['tags'])}</div>
+      <div class="project-copy"><div class="project-heading"><h3>{e(p['name'])}</h3>{'<span class="current-label"><i></i>Current project</span>' if index==1 else ''}</div><p class="role">{e(p['role'])}</p>{bullets(p['bullets'])}{tags(p['tags'])}{gallery(p,index)}</div>
     </article>''')
 
 classroom=[]
@@ -59,7 +68,7 @@ page=f'''<!doctype html>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261117">
+  <link rel="stylesheet" href="styles.css?v=20261129">
   <script src="app.js?v=20261117" defer></script>
 </head>
 <body>
