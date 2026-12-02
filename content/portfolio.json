@@ -33,6 +33,7 @@
         "Stress analysis"
       ],
       "gallery": {
+        "title": "Robot CAD gallery",
         "description": "I worked on the arm and leg structural supports. The full robot assembly shows how these parts fit into the team's design.",
         "images": [
           {
@@ -98,7 +99,27 @@
         "Inventor",
         "Trajectory simulations",
         "Team leadership"
-      ]
+      ],
+      "gallery": {
+        "title": "Landing-leg development",
+        "description": "A rocket landing system inspired by SpaceX-style landings, with legs that fold inward and extend outward for landing. The final design uses a double-collar system. Both CAD views show the legs fully extended, ready for landing.",
+        "images": [
+          {
+            "src": "assets/broadsword/landing-legs-prototype.png",
+            "title": "Prototype — legs fully extended",
+            "alt": "BROADSWORD rocket landing-leg prototype CAD model with two collars, support linkages, and legs fully extended outward.",
+            "width": 1687,
+            "height": 939
+          },
+          {
+            "src": "assets/broadsword/landing-legs-final.png",
+            "title": "Final design — legs fully extended",
+            "alt": "Final BROADSWORD double-collar landing-leg CAD assembly with extended legs and landing feet.",
+            "width": 1690,
+            "height": 937
+          }
+        ]
+      }
     },
     {
       "name": "FIRST Robotics",
@@ -131,7 +152,20 @@
         "SolidWorks",
         "MATLAB",
         "Ansys"
-      ]
+      ],
+      "gallery": {
+        "title": "Wind turbine blade design",
+        "description": "The wind turbine used a 12 in diameter blade with a 12° pitch and a 5 mm shaft bore.",
+        "images": [
+          {
+            "src": "assets/wind-turbine/blade-design.png",
+            "title": "Wind turbine blades — CAD view",
+            "alt": "Three-blade wind turbine CAD model with a central hub and shaft bore.",
+            "width": 1674,
+            "height": 908
+          }
+        ]
+      }
     }
   ],
   "work": [

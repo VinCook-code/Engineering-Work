@@ -29,7 +29,7 @@ def gallery(project, index):
     figures = []
     for picture in content['images']:
         figures.append(f'''<figure class="project-image"><a class="project-image-link" href="{e(picture['src'])}" target="_blank" rel="noopener noreferrer" aria-label="View {e(picture['title'])} at full size (opens in a new tab)"><img src="{e(picture['src'])}" alt="{e(picture['alt'])}" width="{picture['width']}" height="{picture['height']}" loading="lazy" decoding="async"></a><figcaption><span>{e(picture['title'])}</span><a href="{e(picture['src'])}" target="_blank" rel="noopener noreferrer" aria-label="Open {e(picture['title'])} at full size (opens in a new tab)">Full size {ARROW}</a></figcaption></figure>''')
-    return f'''<section class="project-gallery" aria-labelledby="project-gallery-{index}"><h4 id="project-gallery-{index}">Robot CAD gallery</h4><p class="gallery-description">{e(content['description'])}</p><div class="project-gallery-grid">{''.join(figures)}</div></section>'''
+    return f'''<section class="project-gallery" aria-labelledby="project-gallery-{index}"><h4 id="project-gallery-{index}">{e(content.get('title','CAD gallery'))}</h4><p class="gallery-description">{e(content['description'])}</p><div class="project-gallery-grid">{''.join(figures)}</div></section>'''
 
 projects=[]
 for index,p in enumerate(data['projects'],1):
@@ -68,7 +68,7 @@ page=f'''<!doctype html>
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261129">
+  <link rel="stylesheet" href="styles.css?v=20261202">
   <script src="app.js?v=20261117" defer></script>
 </head>
 <body>
