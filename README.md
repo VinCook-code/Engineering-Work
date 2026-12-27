@@ -9,11 +9,11 @@ A dark, responsive portfolio for an Aerospace Engineering student at San José S
 - Six technical projects and engineering-team experiences.
 - Eleven confirmed projects in **Applied in the classroom**.
 - Five work experiences and three organizations.
-- Three supplied résumé PDFs: main, robotics, and manufacturing.
+- A main résumé link in the introduction.
 
 Project and experience descriptions come from Vincent's supplied **List of Projects & Experiences** document. The detailed experience dates take precedence over its duplicated extracurricular recap. Classroom descriptions use his previously confirmed project notes. The earlier Technical foundations reference library has been removed.
 
-The supplied résumé PDFs are published unchanged. Obsolete Word, text, and earlier résumé versions are no longer linked or published.
+The main résumé is linked from the introduction. The supplied résumé PDFs are stored unchanged in `dist/downloads/`.
 
 ## Files and editing
 

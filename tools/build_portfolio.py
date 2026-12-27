@@ -7,7 +7,6 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT/'content/portfolio.json').read_text(encoding='utf-8'))
 ARROW = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>'
-DOWN = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg>'
 PLUS = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg>'
 
 def dates(value):
@@ -52,11 +51,6 @@ for p in data['organizations']:
     name='SJSU Club Swim Team' if p['name']=='SJSU Swim Team' else p['name']
     organizations.append(f'''<article class="organization reveal"><p class="mono">{dates(p['dates'])}</p><h3>{e(name)}</h3><p class="role">{e(p['role'])}</p>{bullets(p['bullets'],2)}</article>''')
 
-resumes=[]
-for index,p in enumerate(data['resumes'],1):
-    link='downloads/'+p['filename']+'?v=20261117'
-    resumes.append(f'''<article class="resume-card reveal"><div class="resume-card-top"><span class="index">0{index}</span><span class="file-type">PDF / 1 PAGE</span></div><p class="resume-label">{e(p['label'])}</p><h3>{e(p['name'])}</h3><div class="resume-actions"><a class="button {'button-light' if index==1 else 'button-outline'}" href="{link}" download aria-label="Download {e(p['name'])} PDF">Download PDF {DOWN}</a><a class="preview-link" href="{link}" target="_blank" rel="noopener noreferrer" aria-label="View {e(p['name'])} PDF">View {ARROW}</a></div></article>''')
-
 main_resume='downloads/'+data['resumes'][0]['filename']+'?v=20261117'
 page=f'''<!doctype html>
 <html lang="en">
@@ -64,7 +58,7 @@ page=f'''<!doctype html>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d10"><meta name="color-scheme" content="dark">
   <title>Vincent T. Cook — Aerospace Engineering</title>
-  <meta name="description" content="Vincent T. Cook, Aerospace Engineering at San José State University. Technical projects, classroom work, professional experience, and résumé downloads.">
+  <meta name="description" content="Vincent T. Cook, Aerospace Engineering at San José State University. Technical projects, classroom work, professional experience, and a main résumé.">
   <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -76,7 +70,7 @@ page=f'''<!doctype html>
 <header class="site-header"><div class="header-inner">
   <a class="wordmark" href="#main" aria-label="Vincent Cook home"><span class="monogram">VC<span class="wordmark-dot">.</span></span><span class="wordmark-name">VINCENT COOK</span></a>
   <button class="menu-toggle" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
-  <nav id="site-nav" aria-label="Main navigation"><a href="#projects" data-nav-link>Projects</a><a href="#classroom" data-nav-link>Classroom</a><a href="#experience" data-nav-link>Experience</a><a href="#resumes" data-nav-link>Résumés</a><a class="nav-contact" href="mailto:Vincent.Tait.Cook@gmail.com">Get in touch {ARROW}</a></nav>
+  <nav id="site-nav" aria-label="Main navigation"><a href="#projects" data-nav-link>Projects</a><a href="#classroom" data-nav-link>Classroom</a><a href="#experience" data-nav-link>Experience</a><a class="nav-contact" href="mailto:Vincent.Tait.Cook@gmail.com">Get in touch {ARROW}</a></nav>
 </div></header>
 <main id="main">
 <section class="hero wrap" aria-labelledby="hero-title">
@@ -99,10 +93,9 @@ page=f'''<!doctype html>
 <section class="section wrap" id="experience" aria-labelledby="experience-title"><div class="section-heading reveal"><div><p class="eyebrow">03 / WORK &amp; LEADERSHIP</p><h2 id="experience-title">Experience<span>.</span></h2></div><p>Work, instruction, and team responsibilities.</p></div><div class="experience-list">{''.join(work)}</div>
   <div class="organizations-heading reveal"><p class="eyebrow">OUTSIDE THE LAB</p><h2>Organizations &amp; leadership<span>.</span></h2></div><div class="organizations-grid">{''.join(organizations)}</div>
 </section>
-<section class="resume-section" id="resumes" aria-labelledby="resumes-title"><div class="wrap section"><div class="section-heading reveal"><div><p class="eyebrow">04 / DOWNLOADS</p><h2 id="resumes-title">Résumés<span>.</span></h2></div><p>Main résumé and two focused versions.</p></div><div class="resume-grid">{''.join(resumes)}</div></div></section>
 <section class="contact-section wrap reveal" aria-labelledby="contact-title"><p class="eyebrow">CONTACT</p><div class="contact-line"><h2 id="contact-title">Get in touch<span>.</span></h2><a href="mailto:Vincent.Tait.Cook@gmail.com">Vincent.Tait.Cook@gmail.com {ARROW}</a></div><div class="contact-links"><a href="https://www.linkedin.com/in/vincent-cook-080790227/" target="_blank" rel="noopener noreferrer">LinkedIn {ARROW}</a><a href="https://github.com/VinCook-code" target="_blank" rel="noopener noreferrer">GitHub {ARROW}</a></div></section>
 </main>
 <footer class="site-footer wrap"><p>Vincent T. Cook <span>·</span> Aerospace Engineering <span>·</span> SJSU</p><button data-motion-toggle type="button" aria-pressed="false"><span class="motion-icon" aria-hidden="true">◌</span><span data-motion-label>Motion on</span></button><a href="#main">Back to top ↑</a></footer>
 </body></html>'''
 (ROOT/'dist/index.html').write_text(page,encoding='utf-8',newline='\n')
-print('Built portfolio: 6 technical projects, 11 classroom projects, 5 work entries, 3 organizations, 3 resumes.')
+print('Built portfolio: 6 technical projects, 11 classroom projects, 5 work entries, 3 organizations.')
